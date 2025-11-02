@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Generator</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px;">
+
+  <h1>Resume & Cover Letter Generator</h1>
+
+  <label><strong>Full Name:</strong></label><br>
+  <input type="text" id="name"><br><br>
+
+  <label><strong>Email:</strong></label><br>
+  <input type="text" id="email"><br><br>
+
+  <label><strong>Phone:</strong></label><br>
+  <input type="text" id="phone"><br><br>
+
+  <label><strong>Education:</strong></label><br>
+  <textarea id="education" rows="2" cols="50"></textarea><br><br>
+
+  <label><strong>Skills:</strong></label><br>
+  <textarea id="skills" rows="2" cols="50"></textarea><br><br>
+
+  <label><strong>Experience:</strong></label><br>
+  <textarea id="experience" rows="2" cols="50"></textarea><br><br>
+
+  <label><strong>Projects:</strong></label><br>
+  <textarea id="projects" rows="2" cols="50"></textarea><br><br>
+
+  <label><strong>Certifications:</strong></label><br>
+  <textarea id="certifications" rows="2" cols="50"></textarea><br><br>
+
+  <label><strong>Achievements:</strong></label><br>
+  <textarea id="achievements" rows="2" cols="50"></textarea><br><br>
+
+  <h3>Upload Profile Picture</h3>
+  <input type="file" id="profilePic" accept="image/*" onchange="previewImage()"><br><br>
+  <img id="previewPic" src="" style="display:none; width: 120px; border-radius: 60px; border: 2px solid #ccc;"><br><br>
+
+  <label><strong>Select Resume Template:</strong></label><br>
+  <select id="templateSelect">
+    <option value="template1">Modern Clean</option>
+    <option value="template2">Classic Border</option>
+    <option value="template3">Creative Style</option>
+  </select><br><br>
+
+  <button onclick="generateResume()">Generate Resume</button>
+
+  <hr>
+
+  <h3>Generate Cover Letter</h3>
+  <textarea id="coverInput" placeholder="Describe the job role or company..." rows="4" cols="50"></textarea><br>
+  <button onclick="generateCoverLetter()">Generate Cover Letter</button>
+
+  <div id="coverLetter" style="margin-top: 20px;"></div>
+
+  <div id="resumeOutput" style="margin-top: 40px;"></div>
+
+<script>
+function previewImage() {
+  const file = document.getElementById('profilePic').files[0];
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = document.getElementById('previewPic');
+    img.src = e.target.result;
+    img.style.display = 'block';
+  };
+  if (file) {
+    reader.readAsDataURL(file);
+  }
+}
+
+function getProfilePicHTML() {
+  const src = document.getElementById('previewPic').src;
+  return src ? `<img src="${src}" style="float: right; width: 100px; border-radius: 50px; border: 1px solid #aaa;">` : '';
+}
+
+function generateResume() {
+  const template = document.getElementById('templateSelect').value;
+  if (template === 'template1') generateTemplate1();
+  else if (template === 'template2') generateTemplate2();
+  else if (template === 'template3') generateTemplate3();
+}
+
+function getResumeData() {
+  return {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    education: document.getElementById('education').value,
+    skills: document.getElementById('skills').value,
+    experience: document.getElementById('experience').value,
+    projects: document.getElementById('projects').value,
+    certifications: document.getElementById('certifications').value,
+    achievements: document.getElementById('achievements').value
+  };
+}
+
+function generateTemplate1() {
+  const data = getResumeData();
+  const resumeHTML = `
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 10px;">
+      ${getProfilePicHTML()}
+      <h1 style="color: #2c3e50;">${data.name}</h1>
+      <p>Email: ${data.email} | Phone: ${data.phone}</p>
+      <h3>Education</h3><p>${data.education}</p>
+      <h3>Skills</h3><p>${data.skills}</p>
+      <h3>Work Experience</h3><p>${data.experience}</p>
+      <h3>Projects</h3><p>${data.projects}</p>
+      <h3>Certifications</h3><p>${data.certifications}</p>
+      <h3>Achievements</h3><p>${data.achievements}</p>
+    </div>
+  `;
+  document.getElementById('resumeOutput').innerHTML = resumeHTML;
+}
+
+function generateTemplate2() {
+  const data = getResumeData();
+  const resumeHTML = `
+    <div style="border: 2px solid black; padding: 20px; font-family: Georgia;">
+      ${getProfilePicHTML()}
+      <h2 style="text-align:center;">${data.name}</h2>
+      <p style="text-align:center;">Email: ${data.email} | Phone: ${data.phone}</p><hr>
+      <p><strong>Education:</strong> ${data.education}</p>
+      <p><strong>Skills:</strong> ${data.skills}</p>
+      <p><strong>Experience:</strong> ${data.experience}</p>
+      <p><strong>Projects:</strong> ${data.projects}</p>
+      <p><strong>Certifications:</strong> ${data.certifications}</p>
+      <p><strong>Achievements:</strong> ${data.achievements}</p>
+    </div>
+  `;
+  document.getElementById('resumeOutput').innerHTML = resumeHTML;
+}
+
+function generateTemplate3() {
+  const data = getResumeData();
+  const resumeHTML = `
+    <div style="background-color: #f5f5f5; padding: 30px; font-family: 'Segoe UI'; border-radius: 8px;">
+      ${getProfilePicHTML()}
+      <h1 style="color: #0066cc;">${data.name}</h1>
+      <p>Email: ${data.email} | Phone: ${data.phone}</p>
+      <div style="margin-bottom: 10px;"><strong>🎓 Education:</strong> ${data.education}</div>
+      <div style="margin-bottom: 10px;"><strong>🛠 Skills:</strong> ${data.skills}</div>
+      <div style="margin-bottom: 10px;"><strong>🏢 Experience:</strong> ${data.experience}</div>
+      <div style="margin-bottom: 10px;"><strong>📂 Projects:</strong> ${data.projects}</div>
+      <div style="margin-bottom: 10px;"><strong>📜 Certifications:</strong> ${data.certifications}</div>
+      <div><strong>🏆 Achievements:</strong> ${data.achievements}</div>
+    </div>
+  `;
+  document.getElementById('resumeOutput').innerHTML = resumeHTML;
+}
+
+function generateCoverLetter() {
+  const input = document.getElementById("coverInput").value.trim();
+  if (input === "") {
+    alert("Please describe the job role or company.");
+    return;
+  }
+
+  const name = document.getElementById('name').value || "Candidate";
+
+  const letter = `
+    <div style="border: 1px solid #ccc; padding: 20px; border-radius: 10px; background: #f9f9f9;">
+      <h3>Cover Letter</h3>
+      <p>Dear Hiring Manager,</p>
+      <p>I am writing to express my interest in the opportunity at <strong>${input}</strong>. As a passionate and motivated individual with a background in technology and project development, I believe I am well-suited for this role.</p>
+      <p>I have completed my B.Tech in IT and developed skills in frontend, Python, Java, and PowerBI. I am a quick learner and excited about contributing to impactful work in your organization.</p>
+      <p>Thank you for considering my application. I look forward to the possibility of working with your team.</p>
+      <p>Sincerely,<br>${name}</p>
+    </div>
+  `;
+  document.getElementById("coverLetter").innerHTML = letter;
+}
+</script>
+
+</body>
+</html>

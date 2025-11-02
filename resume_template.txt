@@ -1,0 +1,7 @@
+Name: {name}
+Email: {email}
+Phone: {phone}
+Education: {education}
+Skills: {skills}
+Work Experience: {work_experience}
+Projects: {projects}
